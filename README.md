@@ -71,7 +71,7 @@ The client keeps its state intentionally small: `App.tsx` owns filters and the s
 ### Prerequisites
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- Node.js 20+ and pnpm (`corepack enable` is a convenient option)
+- Node.js 22.13+ and pnpm (`corepack enable` is a convenient option)
 
 ### 1. Start the API
 
