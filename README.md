@@ -4,7 +4,7 @@
 
 LumenCase turns a synthetic incoming document into a reviewable case. A user opens the case, checks extracted values with confidence indicators, verifies or corrects them, creates a follow-up action when needed, and sees an audit trail of the workflow.
 
-**Status:** portfolio MVP complete · v1.0.0 · public demo deployment ready
+**Status:** portfolio MVP complete · v1.0.0 · free local setup
 
 [![CI](https://github.com/ofirmoney247-arch/LumenCase/actions/workflows/ci.yml/badge.svg)](https://github.com/ofirmoney247-arch/LumenCase/actions/workflows/ci.yml)
 
@@ -73,7 +73,14 @@ The client keeps its state intentionally small: `App.tsx` owns filters and the s
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - Node.js 22.13+ and pnpm (`corepack enable` is a convenient option)
 
-### 1. Start the API
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/ofirmoney247-arch/LumenCase.git
+cd LumenCase
+```
+
+### 2. Start the API
 
 ```powershell
 cd src/LumenCase.Api
@@ -83,7 +90,7 @@ dotnet run --launch-profile http
 
 The API starts on `http://localhost:5078`, creates `lumencase.db`, and seeds four synthetic cases. The database is ignored by Git and can be deleted locally to reset the demo data.
 
-### 2. Start the React client
+### 3. Start the React client
 
 In another terminal:
 
@@ -95,15 +102,9 @@ pnpm dev
 
 Open `http://localhost:5173`. Vite proxies `/api` to the local API. On the first successful load, the guided tour introduces the dashboard, queue, case workflow, field verification, actions, and audit history. Its final step offers a hands-on practice chapter that creates `LC-GUIDE` and waits for the visitor to complete each real workflow action. The explanation can be replayed anytime with **Tour** in the header. For a separately hosted API, copy `.env.example` to `.env` and set `VITE_API_URL`.
 
-## Public demo deployment
+## Optional local Docker setup
 
-The repository includes a multi-stage `Dockerfile` that compiles the React client and serves it from the ASP.NET Core application. The UI and API therefore use one public origin, with no paid frontend service, CORS configuration, or external OCR account required.
-
-[`render.yaml`](render.yaml) defines a free Render web service. To deploy it, create a Render Blueprint from this repository. The service health check uses `/health`, and every push to `main` triggers a fresh container build.
-
-The free demo uses an ephemeral SQLite database by design. All records are synthetic, and the database is recreated with the original seed cases whenever the service restarts. A free Render service can sleep after inactivity, so its first page load may take about a minute. This reset behavior is suitable for a shared portfolio demonstration; it is not a production persistence strategy.
-
-You can also test the production container locally:
+The normal development setup above is the recommended way to explore the code. If Docker is installed, the repository also includes a multi-stage `Dockerfile` that builds the React client and serves it from the ASP.NET Core application on your own computer:
 
 ```powershell
 docker build -t lumencase .
@@ -111,6 +112,8 @@ docker run --rm -p 8080:8080 lumencase
 ```
 
 Then open `http://localhost:8080`.
+
+LumenCase is intentionally published as source code rather than a hosted cloud service. It requires no paid account, external OCR provider, or deployment subscription.
 
 ## Demo data
 

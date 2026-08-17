@@ -24,7 +24,7 @@ Only add skills you can explain confidently. “OCR integration design” is app
 - **Visibility:** Public
 - **Description:** Human-in-the-loop document review CRM built with React, TypeScript, ASP.NET Core, EF Core, and SQLite.
 - **Topics:** `react`, `typescript`, `dotnet`, `aspnet-core`, `entity-framework-core`, `sqlite`, `crm`, `document-processing`, `human-in-the-loop`, `portfolio-project`
-- **Website:** Leave empty until a public demo is deployed.
+- **Website:** Leave empty. LumenCase is intentionally a local-first source-code project.
 - **First release tag:** `v1.0.0`
 
 ## LinkedIn Projects fields
