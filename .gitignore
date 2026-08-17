@@ -1,0 +1,27 @@
+# .NET
+**/bin/
+**/obj/
+TestResults/
+*.user
+*.suo
+
+# Node / Vite
+web/node_modules/
+web/dist/
+work/
+*.tsbuildinfo
+
+# Local data and secrets
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
