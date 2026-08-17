@@ -6,6 +6,8 @@ LumenCase turns a synthetic incoming document into a reviewable case. A user ope
 
 **Status:** portfolio MVP complete · v1.0.0
 
+[![CI](https://github.com/ofirmoney247-arch/LumenCase/actions/workflows/ci.yml/badge.svg)](https://github.com/ofirmoney247-arch/LumenCase/actions/workflows/ci.yml)
+
 ![LumenCase review workspace](docs/images/lumencase-review-workspace.png)
 
 ## Why this project exists

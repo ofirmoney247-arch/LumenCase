@@ -65,7 +65,7 @@ I built the frontend with React and TypeScript as a deliberate learning project,
 
 Everything in the project is original and fictional. No customer data, employer code, internal architecture, or proprietary workflow was used. The extraction is simulated so the project remains free and completely runnable locally.
 
-Source code: [ADD GITHUB URL]
+Source code: https://github.com/ofirmoney247-arch/LumenCase
 
 I’d appreciate feedback from people working with CRM systems, document operations, React, or modern .NET applications.
 
@@ -73,7 +73,7 @@ I’d appreciate feedback from people working with CRM systems, document operati
 
 ## Recommended publishing order
 
-1. Publish the repository publicly on GitHub and replace `[ADD GITHUB URL]` above.
+1. Confirm the public repository opens at `https://github.com/ofirmoney247-arch/LumenCase`.
 2. Publish the launch post with `docs/images/lumencase-review-workspace.png` and `docs/images/lumencase-field-review.png`.
 3. Add **LumenCase — Intelligent Document Review CRM** under LinkedIn **Projects** and attach the GitHub repository with **Add media → Add a link**.
 4. Add the launch post or GitHub link to **Featured** if that option is available on the account.
@@ -83,7 +83,7 @@ I’d appreciate feedback from people working with CRM systems, document operati
 - The GitHub repository opens in a signed-out browser.
 - The README displays both screenshots and contains working setup commands.
 - GitHub Actions passes the backend tests, frontend tests, and production build.
-- `[ADD GITHUB URL]` has been replaced in the launch post.
+- The launch post contains `https://github.com/ofirmoney247-arch/LumenCase`.
 - The post audience is set to **Anyone**.
 - The two attached screenshots contain only fictional names and synthetic data.
 - Ofir has reviewed the final preview before selecting **Post**.
