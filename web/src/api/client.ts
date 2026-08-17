@@ -10,6 +10,9 @@ import type {
 } from "./types";
 
 const apiBaseUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+const unavailableMessage = import.meta.env.PROD
+  ? "The LumenCase demo is temporarily unavailable. Please wait a moment and try again."
+  : "Could not reach the LumenCase API. Start the backend and try again.";
 
 export class ApiError extends Error {
   constructor(message: string) {
@@ -27,14 +30,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       ...init
     });
   } catch {
-    throw new ApiError("Could not reach the LumenCase API. Start the backend and try again.");
+    throw new ApiError(unavailableMessage);
   }
 
   if (!response.ok) {
     const body = await response.json().catch(() => null) as { detail?: string; errors?: Record<string, string[]> } | null;
     const validationMessage = body?.errors ? Object.values(body.errors).flat().join(" ") : undefined;
     if (response.status >= 500 && !validationMessage && !body?.detail) {
-      throw new ApiError("Could not reach the LumenCase API. Start the backend and try again.");
+      throw new ApiError(unavailableMessage);
     }
     throw new ApiError(validationMessage ?? body?.detail ?? "Something went wrong while saving the change.");
   }

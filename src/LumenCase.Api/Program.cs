@@ -6,6 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+if (int.TryParse(Environment.GetEnvironmentVariable("PORT"), out var port) && port > 0)
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -26,8 +31,17 @@ builder.Services.AddSingleton<IExtractionService, SyntheticExtractionService>();
 
 var app = builder.Build();
 
+var webRoot = Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+var hasBuiltWebClient = File.Exists(Path.Combine(webRoot, "index.html"));
+
 app.UseExceptionHandler();
 app.UseCors("web");
+
+if (hasBuiltWebClient)
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
@@ -38,6 +52,11 @@ await using (var scope = app.Services.CreateAsyncScope())
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "LumenCase API" }));
 app.MapLumenCaseEndpoints();
+
+if (hasBuiltWebClient)
+{
+    app.MapFallbackToFile("index.html");
+}
 
 app.Run();
 

@@ -4,7 +4,7 @@
 
 LumenCase turns a synthetic incoming document into a reviewable case. A user opens the case, checks extracted values with confidence indicators, verifies or corrects them, creates a follow-up action when needed, and sees an audit trail of the workflow.
 
-**Status:** portfolio MVP complete · v1.0.0
+**Status:** portfolio MVP complete · v1.0.0 · public demo deployment ready
 
 [![CI](https://github.com/ofirmoney247-arch/LumenCase/actions/workflows/ci.yml/badge.svg)](https://github.com/ofirmoney247-arch/LumenCase/actions/workflows/ci.yml)
 
@@ -95,6 +95,23 @@ pnpm dev
 
 Open `http://localhost:5173`. Vite proxies `/api` to the local API. On the first successful load, the guided tour introduces the dashboard, queue, case workflow, field verification, actions, and audit history. Its final step offers a hands-on practice chapter that creates `LC-GUIDE` and waits for the visitor to complete each real workflow action. The explanation can be replayed anytime with **Tour** in the header. For a separately hosted API, copy `.env.example` to `.env` and set `VITE_API_URL`.
 
+## Public demo deployment
+
+The repository includes a multi-stage `Dockerfile` that compiles the React client and serves it from the ASP.NET Core application. The UI and API therefore use one public origin, with no paid frontend service, CORS configuration, or external OCR account required.
+
+[`render.yaml`](render.yaml) defines a free Render web service. To deploy it, create a Render Blueprint from this repository. The service health check uses `/health`, and every push to `main` triggers a fresh container build.
+
+The free demo uses an ephemeral SQLite database by design. All records are synthetic, and the database is recreated with the original seed cases whenever the service restarts. A free Render service can sleep after inactivity, so its first page load may take about a minute. This reset behavior is suitable for a shared portfolio demonstration; it is not a production persistence strategy.
+
+You can also test the production container locally:
+
+```powershell
+docker build -t lumencase .
+docker run --rm -p 8080:8080 lumencase
+```
+
+Then open `http://localhost:8080`.
+
 ## Demo data
 
 The database seeds four fictional cases every time a new local database is created:
@@ -161,7 +178,7 @@ Possible future extensions—not prerequisites for running or presenting v1—ar
 1. Add database migrations and a PostgreSQL connection-string option.
 2. Add authentication only if a deployment scenario needs it.
 3. Implement file upload and a real OCR adapter behind `IExtractionService`; keep keys in environment variables, never in the repository.
-4. Add Docker and deployment once the local workflow is stable.
+4. Replace ephemeral demo storage with PostgreSQL if persistent multi-user hosting becomes a requirement.
 
 See the concise [product specification](docs/product-spec.md) and [LinkedIn-ready copy](docs/portfolio-copy.md).
 
